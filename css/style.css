@@ -1,5 +1,5 @@
 /* ============================================================
-   Carols Night · The Hope Family
+   Hope’s Christmas Cheer & Carol Singing · The Hope Family
    ============================================================ */
 
 :root {
@@ -141,10 +141,15 @@ button { font: inherit; }
   margin: .25rem 0 0;
   font-family: var(--script);
   font-weight: 400;
-  font-size: clamp(3.2rem, 11vw, 5.8rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 8.5vw, 4.4rem);
+  line-height: 1.05;
   color: var(--gold-300);
   text-shadow: 0 2px 24px rgba(201, 162, 79, .25);
+}
+.hero__title-sub {
+  display: block;
+  font-size: .62em;
+  color: var(--cream-100);
 }
 
 .hero__date {

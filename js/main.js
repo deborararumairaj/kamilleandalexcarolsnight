@@ -145,7 +145,7 @@
 
     var img = document.createElement("img");
     img.src = photo.src;
-    img.alt = photo.caption || "Carols Night photo " + (i + 1);
+    img.alt = photo.caption || "Christmas Cheer photo " + (i + 1);
     if (photo.width && photo.height) {
       img.width = photo.width;
       img.height = photo.height;
@@ -203,7 +203,7 @@
   function downloadName(i, set) {
     var n = String(i + 1);
     if (n.length < 2) n = "0" + n;
-    return "Carols-Night-2026-" + n + (set === "original" ? "-full" : "-HD") + ".jpg";
+    return "Hopes-Christmas-Cheer-2026-" + n + (set === "original" ? "-full" : "-HD") + ".jpg";
   }
 
   function formatSize(bytes) {
@@ -237,7 +237,7 @@
     dlStatus.textContent = "Getting the photos ready…";
     loadZipLibrary().then(function (JSZip) {
       var zip = new JSZip();
-      var folder = zip.folder("Carols Night 2026");
+      var folder = zip.folder("Hope’s Christmas Cheer & Carol Singing 2026");
       return Promise.all(photos.map(function (photo, i) {
         return fetch(photo[set] || photo.full || photo.src)
           .then(function (res) {
@@ -257,7 +257,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
       a.href = url;
-      a.download = "Carols-Night-2026-" + (set === "original" ? "full-quality" : "HD") + ".zip";
+      a.download = "Hopes-Christmas-Cheer-2026-" + (set === "original" ? "full-quality" : "HD") + ".zip";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -287,7 +287,7 @@
   function show(i) {
     current = (i + photos.length) % photos.length;
     boxImg.src = photos[current].full || photos[current].src;
-    boxImg.alt = photos[current].caption || "Carols Night photo " + (current + 1);
+    boxImg.alt = photos[current].caption || "Christmas Cheer photo " + (current + 1);
     boxCap.textContent = photos[current].caption || "";
     boxLinks.forEach(function (link) {
       var set = link.getAttribute("data-set");
