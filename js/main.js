@@ -198,6 +198,82 @@
     });
   }
 
+  /* ---------- Downloads ---------- */
+
+  function downloadName(i, set) {
+    var n = String(i + 1);
+    if (n.length < 2) n = "0" + n;
+    return "Carols-Night-2026-" + n + (set === "original" ? "-full" : "-HD") + ".jpg";
+  }
+
+  function formatSize(bytes) {
+    return bytes ? "(" + Math.round(bytes / 1048576) + " MB)" : "";
+  }
+
+  var bytes = window.PHOTO_BYTES || {};
+  document.querySelectorAll(".downloads [data-size]").forEach(function (el) {
+    el.textContent = formatSize(bytes[el.getAttribute("data-size")]);
+  });
+
+  var dlButtons = document.querySelectorAll(".dl-btn");
+  var dlStatus = document.querySelector(".downloads__status");
+  if (!photos.length) document.getElementById("downloads").hidden = true;
+
+  function loadZipLibrary() {
+    if (window.JSZip) return Promise.resolve(window.JSZip);
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+      s.onload = function () { resolve(window.JSZip); };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  // Builds the zip in the browser, so no huge zip file has to be hosted
+  function downloadAll(set) {
+    dlButtons.forEach(function (b) { b.disabled = true; });
+    var done = 0;
+    dlStatus.textContent = "Getting the photos ready…";
+    loadZipLibrary().then(function (JSZip) {
+      var zip = new JSZip();
+      var folder = zip.folder("Carols Night 2026");
+      return Promise.all(photos.map(function (photo, i) {
+        return fetch(photo[set] || photo.full || photo.src)
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.status);
+            return res.blob();
+          })
+          .then(function (blob) {
+            folder.file(downloadName(i, set), blob);
+            done++;
+            dlStatus.textContent = "Getting the photos ready… " + done + " of " + photos.length;
+          });
+      })).then(function () {
+        dlStatus.textContent = "Packing the zip file…";
+        return zip.generateAsync({ type: "blob", compression: "STORE" });
+      });
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "Carols-Night-2026-" + (set === "original" ? "full-quality" : "HD") + ".zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      dlStatus.textContent = "Done! Check your downloads folder.";
+    }).catch(function () {
+      dlStatus.textContent = "Sorry, that didn't work. Please try again, or open a photo to save it on its own.";
+    }).then(function () {
+      dlButtons.forEach(function (b) { b.disabled = false; });
+    });
+  }
+
+  dlButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () { downloadAll(btn.getAttribute("data-set")); });
+  });
+
   /* ---------- Lightbox ---------- */
 
   var box = document.getElementById("lightbox");
@@ -206,11 +282,18 @@
   var current = 0;
   var lastFocus = null;
 
+  var boxLinks = box.querySelectorAll(".dl-link");
+
   function show(i) {
     current = (i + photos.length) % photos.length;
     boxImg.src = photos[current].full || photos[current].src;
     boxImg.alt = photos[current].caption || "Carols Night photo " + (current + 1);
     boxCap.textContent = photos[current].caption || "";
+    boxLinks.forEach(function (link) {
+      var set = link.getAttribute("data-set");
+      link.href = photos[current][set] || photos[current].full || photos[current].src;
+      link.download = downloadName(current, set);
+    });
   }
 
   function openLightbox(i) {

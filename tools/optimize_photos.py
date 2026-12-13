@@ -4,6 +4,7 @@
   photo-order.txt            which photos to show, in order
   photos/web/<name>.jpg      up to 2000px, used in the full-screen viewer
   photos/thumbs/<name>.jpg   up to 900px, used in the gallery grid
+  photos/original/<name>.jpg full resolution, for the "full quality" download
 
 Copies are rotated upright and saved without metadata, so the GPS
 location and camera details in phone photos are not published.
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "Photos new "
 ORDER = ROOT / "photo-order.txt"
 OUT = ROOT / "photos"
-SIZES = {"web": (2000, 82), "thumbs": (900, 78)}
+SIZES = {"original": (None, 90), "web": (2000, 82), "thumbs": (900, 78)}
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 
 
@@ -81,7 +82,8 @@ def main():
                 img = open_upright(src, tmp)
                 for folder, (max_side, quality) in SIZES.items():
                     copy = img.copy()
-                    copy.thumbnail((max_side, max_side), Image.LANCZOS)
+                    if max_side:
+                        copy.thumbnail((max_side, max_side), Image.LANCZOS)
                     copy.save(outputs[folder], "JPEG", quality=quality, optimize=True, progressive=True)
                 manifest[name] = fingerprint
                 print(f"  made web copies of {src.name}")
@@ -91,6 +93,7 @@ def main():
             entries.append({
                 "src": f"photos/thumbs/{name}",
                 "full": f"photos/web/{name}",
+                "original": f"photos/original/{name}",
                 "width": width,
                 "height": height,
             })
@@ -111,6 +114,10 @@ def main():
     ]
     lines += [f"  {json.dumps(e, ensure_ascii=False)}," for e in entries]
     lines.append("];")
+    # Total size of each download set, shown on the "Download all" buttons
+    totals = {folder: sum((OUT / folder / (src.stem + ".jpg")).stat().st_size for src in originals)
+              for folder in ("web", "original")}
+    lines.append(f"window.PHOTO_BYTES = {json.dumps(totals)};")
     (ROOT / "photos.js").write_text("\n".join(lines) + "\n")
 
     print(f"photos.js updated with {len(entries)} photo(s).")

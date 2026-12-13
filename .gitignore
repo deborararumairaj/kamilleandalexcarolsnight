@@ -3,6 +3,7 @@ photos/*
 !photos/.gitkeep
 !photos/web/
 !photos/thumbs/
+!photos/original/
 
 .DS_Store
 

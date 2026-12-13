@@ -201,6 +201,15 @@
       <p class="eyebrow eyebrow--dark">Moments from the evening · 12.12.2026</p>
       <h2 class="gallery-section__title">Songs, candlelight &amp; good company</h2>
       <div class="divider" aria-hidden="true"><span></span>✦<span></span></div>
+
+      <div class="downloads" id="downloads">
+        <p class="downloads__title">Take the photos home</p>
+        <div class="downloads__buttons">
+          <button class="dl-btn" type="button" data-set="full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All photos · HD <small data-size="web"></small></span></button>
+          <button class="dl-btn dl-btn--gold" type="button" data-set="original"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All photos · full quality <small data-size="original"></small></span></button>
+        </div>
+        <p class="downloads__status" aria-live="polite">Or open any photo to save just that one.</p>
+      </div>
     </div>
 
     <svg class="garland" viewBox="0 0 1200 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -224,6 +233,10 @@
     <figure class="lightbox__figure">
       <img class="lightbox__img" alt="">
       <figcaption class="lightbox__caption"></figcaption>
+      <div class="lightbox__downloads">
+        <a class="dl-link" data-set="full" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Download HD</a>
+        <a class="dl-link" data-set="original" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Full quality</a>
+      </div>
     </figure>
     <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">&#8250;</button>
   </div>
