@@ -22,7 +22,6 @@ window.PHOTOS = [
   {"src": "photos/thumbs/IMG_3241.jpg", "full": "photos/web/IMG_3241.jpg", "original": "photos/original/IMG_3241.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3270.jpg", "full": "photos/web/IMG_3270.jpg", "original": "photos/original/IMG_3270.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3293.jpg", "full": "photos/web/IMG_3293.jpg", "original": "photos/original/IMG_3293.jpg", "width": 675, "height": 900},
-  {"src": "photos/thumbs/IMG_3334.jpg", "full": "photos/web/IMG_3334.jpg", "original": "photos/original/IMG_3334.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3250.jpg", "full": "photos/web/IMG_3250.jpg", "original": "photos/original/IMG_3250.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3298.jpg", "full": "photos/web/IMG_3298.jpg", "original": "photos/original/IMG_3298.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3324.jpg", "full": "photos/web/IMG_3324.jpg", "original": "photos/original/IMG_3324.jpg", "width": 675, "height": 900},
@@ -40,4 +39,4 @@ window.PHOTOS = [
   {"src": "photos/thumbs/IMG_3285.jpg", "full": "photos/web/IMG_3285.jpg", "original": "photos/original/IMG_3285.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3355.jpg", "full": "photos/web/IMG_3355.jpg", "original": "photos/original/IMG_3355.jpg", "width": 900, "height": 675},
 ];
-window.PHOTO_BYTES = {"web": 12926802, "original": 86588766};
+window.PHOTO_BYTES = {"web": 12698777, "original": 85704193};
