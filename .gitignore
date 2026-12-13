@@ -1,0 +1,7 @@
+# Original photos stay on your computer; only the web copies are published
+photos/*
+!photos/.gitkeep
+!photos/web/
+!photos/thumbs/
+
+.DS_Store

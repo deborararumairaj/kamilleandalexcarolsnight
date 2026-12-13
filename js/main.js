@@ -10,28 +10,81 @@
 
   document.body.classList.add("is-locked");
 
+  var cover = document.querySelector(".card__cover");
+
+  /* ---------- Soundtrack ---------- */
+
+  var carol = document.getElementById("carol");
+  var soundBtn = document.querySelector(".sound-toggle");
+  var soundLabel = soundBtn.querySelector(".sound-toggle__label");
+
+  function updateSoundButton() {
+    var playing = !carol.paused && !carol.ended;
+    soundBtn.classList.toggle("is-playing", playing);
+    soundBtn.setAttribute("aria-pressed", String(playing));
+    soundLabel.textContent = playing ? "Sound on" : carol.ended ? "Play again" : "Sound off";
+    soundBtn.setAttribute("aria-label", playing ? "Pause the carol" : "Play the carol");
+  }
+
+  function playCarol() {
+    if (carol.ended) carol.currentTime = 0;
+    var p = carol.play();
+    if (p && p.catch) p.catch(updateSoundButton);
+  }
+
+  soundBtn.addEventListener("click", function () {
+    if (carol.paused || carol.ended) playCarol();
+    else carol.pause();
+  });
+  ["play", "pause", "ended"].forEach(function (evt) {
+    carol.addEventListener(evt, updateSoundButton);
+  });
+  var cardTimer = null;
+  var cardOpened = false;
+
   function openEnvelope() {
     if (opened) return;
     opened = true;
 
     hero.classList.add("is-opening");
+    // Start the carol right away: browsers only allow sound straight after a tap
+    playCarol();
+    soundBtn.classList.add("is-visible");
 
-    var leaveAt = reduceMotion ? 0 : 2100;
-    var revealAt = reduceMotion ? 0 : 2700;
+    // seal + flap + card sliding out, then the envelope drops away
+    var leaveAt = reduceMotion ? 0 : 2400;
+    var cardAt = reduceMotion ? 0 : 3000;
+    // how long the "Thank you" card stays closed before it opens
+    var holdCard = reduceMotion ? 600 : 2200;
 
     setTimeout(function () { hero.classList.add("is-leaving"); }, leaveAt);
     setTimeout(function () {
-      hero.classList.add("is-revealed");
-      document.body.classList.remove("is-locked");
-      var note = document.querySelector(".note");
-      note.setAttribute("tabindex", "-1");
-      note.focus({ preventScroll: true });
-    }, revealAt);
+      hero.classList.add("is-card");
+      cover.focus({ preventScroll: true });
+      cardTimer = setTimeout(openCard, holdCard);
+    }, cardAt);
+  }
+
+  function openCard() {
+    if (cardOpened) return;
+    cardOpened = true;
+    clearTimeout(cardTimer);
+
+    hero.classList.add("is-card-open");
+    document.body.classList.remove("is-locked");
+    cover.setAttribute("tabindex", "-1");
+    var note = document.querySelector(".note");
+    note.setAttribute("tabindex", "-1");
+    note.focus({ preventScroll: true });
   }
 
   document.querySelector(".seal").addEventListener("click", openEnvelope);
   document.querySelector(".open-btn").addEventListener("click", openEnvelope);
   document.querySelector(".envelope").addEventListener("click", openEnvelope);
+  cover.addEventListener("click", openCard);
+  cover.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); }
+  });
 
   /* ---------- Gallery ---------- */
 
@@ -61,6 +114,10 @@
     var img = document.createElement("img");
     img.src = photo.src;
     img.alt = photo.caption || "Carols Night photo " + (i + 1);
+    if (photo.width && photo.height) {
+      img.width = photo.width;
+      img.height = photo.height;
+    }
     img.loading = "lazy";
     img.decoding = "async";
     btn.appendChild(img);
@@ -86,7 +143,7 @@
 
   function show(i) {
     current = (i + photos.length) % photos.length;
-    boxImg.src = photos[current].src;
+    boxImg.src = photos[current].full || photos[current].src;
     boxImg.alt = photos[current].caption || "Carols Night photo " + (current + 1);
     boxCap.textContent = photos[current].caption || "";
   }
