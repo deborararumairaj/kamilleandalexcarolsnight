@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carols Night · The Hope Family</title>
+  <meta name="description" content="A thank-you note and photos from Carols Night, with love from Alex, Kamille & Rhea — the Hope Family.">
+  <meta property="og:title" content="Carols Night · The Hope Family">
+  <meta property="og:description" content="A thank-you note and photos from Carols Night, with love from the Hope Family.">
+  <meta name="theme-color" content="#16301f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+
+  <!-- ============ Intro: envelope + thank-you note ============ -->
+  <header class="hero" id="top">
+    <div class="sky" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <p class="eyebrow">The Hope Family</p>
+      <h1 class="hero__title">Carols Night</h1>
+      <p class="hero__date">Saturday · 12 December 2026</p>
+
+      <div class="stage">
+        <!-- Envelope -->
+        <div class="envelope-wrap">
+          <div class="envelope" aria-hidden="true">
+            <div class="envelope__back"></div>
+            <div class="envelope__letter">
+              <span class="envelope__letter-script">Thank you</span>
+              <span class="envelope__letter-small">with love, the Hope Family</span>
+            </div>
+            <div class="envelope__pocket"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__border"></div>
+          </div>
+
+          <button class="seal" type="button" aria-label="Open the envelope">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="wax" cx="38%" cy="32%" r="75%">
+                  <stop offset="0" stop-color="#d9545e"/>
+                  <stop offset=".5" stop-color="#a3222f"/>
+                  <stop offset="1" stop-color="#5e0f18"/>
+                </radialGradient>
+                <path id="ring" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"/>
+              </defs>
+              <circle cx="50" cy="50" r="48" fill="url(#wax)"/>
+              <circle cx="50" cy="50" r="41" fill="none" stroke="#e8c77a" stroke-opacity=".6" stroke-width="1.2"/>
+              <text class="seal__ring"><textPath href="#ring" startOffset="25%" text-anchor="middle">THE HOPE FAMILY</textPath></text>
+              <text class="seal__mono" x="50" y="61" text-anchor="middle">H</text>
+              <path class="seal__star" d="M50 70 l1.6 3.6 3.9.4 -2.9 2.6 .9 3.8 -3.5-2 -3.5 2 .9-3.8 -2.9-2.6 3.9-.4z"/>
+            </svg>
+          </button>
+        </div>
+
+        <button class="open-btn" type="button">Open your note</button>
+
+        <!-- Thank-you note (revealed after opening) -->
+        <article class="note" aria-labelledby="note-title">
+          <span class="note__star" aria-hidden="true">✦</span>
+          <h2 class="note__title" id="note-title">Thank you</h2>
+          <p class="note__greeting">Dear friends,</p>
+          <!-- DRAFT: edit this message to whatever Alex & Kamille want to say -->
+          <p>Thank you for joining us and filling Carols Night with music, laughter and light. Seeing everyone gathered together, voices joining in on the old familiar songs, little ones dancing and warm cups in hand, was the loveliest gift we could have asked for this Christmas.</p>
+          <p>Hope has always been at the heart of our family, and that evening it was all around us. We’ve gathered some of our favourite moments below so you can relive them with us.</p>
+          <p>Wishing you a Christmas full of joy and a new year full of hope.</p>
+          <p class="note__signoff">With love,</p>
+          <p class="note__signature">Alex, Kamille &amp; Rhea</p>
+          <p class="note__family">The Hope Family</p>
+        </article>
+      </div>
+
+      <a class="scroll-cue" href="#gallery">
+        <span>Scroll for photos</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ Gallery ============ -->
+  <main class="gallery-section" id="gallery">
+    <div class="gallery-section__head">
+      <p class="eyebrow eyebrow--dark">Moments from the evening · 12.12.2026</p>
+      <h2 class="gallery-section__title">Songs, candlelight &amp; good company</h2>
+      <div class="divider" aria-hidden="true"><span></span>✦<span></span></div>
+    </div>
+
+    <div class="gallery" id="gallery-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__script">With love</p>
+    <p class="footer__names">Alex · Kamille · Rhea</p>
+    <p class="footer__small">The Hope Family · 12 December 2026</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox__close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="photos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
