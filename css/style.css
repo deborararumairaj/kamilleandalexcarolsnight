@@ -438,118 +438,103 @@ button { font: inherit; }
 .is-card .open-btn { display: none; }
 
 /* ============================================================
-   Thank-you card (cover opens onto the note)
+   Thank-you card (pulled out of the envelope)
    ============================================================ */
+
+.is-leaving .env__card {
+  transform: translateY(-115%);
+  transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
 
 .card {
   display: none;
   position: relative;
-  width: min(620px, 100%);
-  margin-top: clamp(24px, 4vh, 48px);
-  perspective: 2400px;
-}
-.is-card .card {
-  display: block;
-  animation: card-in 1s cubic-bezier(.2, .7, .2, 1) both;
-}
-.no-js .card { display: block; }
-.no-js .card__cover,
-.no-js .envelope-wrap,
-.no-js .open-btn { display: none; }
-
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(-40px) scale(.9); }
-  to { opacity: 1; transform: none; }
-}
-
-.card__cover {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  transform-origin: 0 50%;
-  transform-style: preserve-3d;
-  transition: transform 1.4s cubic-bezier(.45, .05, .25, 1);
-  cursor: pointer;
-  outline: none;
-}
-.card__front,
-.card__back {
-  position: absolute;
-  inset: 0;
+  width: min(560px, 100%);
+  margin-top: clamp(16px, 3vh, 36px);
+  padding: 16px 16px clamp(28px, 5vw, 40px);
   border-radius: 4px;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  transition: opacity .5s ease .95s;
-}
-.card__front {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(90px, 20vh, 210px) 24px 0;
   text-align: center;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, .07), transparent 5%),
     var(--noise),
     radial-gradient(ellipse at 30% 20%, #fffdf6, #f5eddb 65%, #ebdfc4);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(201, 162, 79, .3);
+  outline: none;
 }
-.card__front::before {
+.card::before {
   content: "";
   position: absolute;
-  inset: 14px;
+  inset: 8px;
   border: 3px double rgba(201, 162, 79, .7);
   border-radius: 2px;
   pointer-events: none;
 }
-.card__cover:focus-visible .card__front::before { border-color: var(--berry); }
+.is-card .card,
+.no-js .card {
+  display: block;
+}
+.is-card .card {
+  animation: card-in 1s cubic-bezier(.2, .7, .2, 1) both;
+}
+.no-js .envelope-wrap,
+.no-js .open-btn { display: none; }
 
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(-60px) scale(.9) rotate(-1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.card__photo {
+  position: relative;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+}
+.card__photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
 .card__star {
+  display: block;
+  margin-top: 1.2rem;
   color: var(--berry);
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 .card__title {
+  display: inline-block;
+  margin: 0;
   font-family: var(--script);
-  font-size: clamp(4rem, 15vw, 6.4rem);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 4rem);
   line-height: 1.25;
   padding: 0 .2em;
 }
 .card__rule {
+  display: block;
   width: 80px;
   height: 1px;
-  margin: 1.1rem 0 1.2rem;
+  margin: .8rem auto 1rem;
   background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
 }
 .card__from {
   font-family: var(--sans);
-  font-size: .78rem;
+  font-size: .76rem;
   letter-spacing: .3em;
   text-transform: uppercase;
   color: var(--evergreen-700);
 }
-.card__event {
-  margin-top: .5rem;
-  font-style: italic;
-  font-size: 1.1rem;
-  color: var(--ink-soft);
-}
-.card__back {
-  transform: rotateY(180deg);
-  background: var(--noise), linear-gradient(90deg, #ece2ca, #f8f2e4);
-}
-
-.is-card-open .card__cover {
-  transform: rotateY(-180deg);
-  pointer-events: none;
-}
-.is-card-open .card__front,
-.is-card-open .card__back { opacity: 0; }
 
 /* ============================================================
    Thank-you note (inside the card)
    ============================================================ */
 
 .note {
+  display: none;
   position: relative;
+  width: min(620px, 100%);
+  margin-top: clamp(28px, 5vh, 48px);
   padding: clamp(36px, 7vw, 64px) clamp(24px, 7vw, 68px) clamp(32px, 6vw, 56px);
   border-radius: 4px;
   background: var(--cream-50);
@@ -561,6 +546,19 @@ button { font: inherit; }
   box-shadow: 0 30px 60px rgba(0, 0, 0, .4), 0 0 0 1px rgba(201, 162, 79, .3);
 }
 .note:focus { outline: none; }
+.is-note .note,
+.no-js .note {
+  display: block;
+}
+.is-note .note {
+  transform-origin: 50% 0;
+  animation: note-unfold 1.1s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes note-unfold {
+  0% { opacity: 0; transform: perspective(1200px) rotateX(-75deg) translateY(-20px); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
 .note::before {
   content: "";
   position: absolute;
@@ -684,7 +682,7 @@ button { font: inherit; }
   transition: opacity .8s ease .6s;
 }
 .scroll-cue svg { width: 26px; height: 26px; animation: bob 1.8s ease-in-out infinite; }
-.is-card-open .scroll-cue,
+.is-note .scroll-cue,
 .no-js .scroll-cue { opacity: 1; visibility: visible; }
 
 @keyframes bob {
@@ -733,17 +731,38 @@ button { font: inherit; }
   background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
 }
 
+/* String of lights under the heading */
+.garland {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: 64px;
+  margin: calc(-1 * clamp(16px, 3vw, 32px)) auto clamp(20px, 4vw, 36px);
+}
+.garland .bulb { animation: bulb-glow 2.4s ease-in-out infinite; }
+.garland .b1 { animation-delay: -.8s; }
+.garland .b2 { animation-delay: -1.6s; }
+@keyframes bulb-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
 .gallery {
   max-width: 1200px;
   margin: 0 auto;
-  columns: 3 280px;
-  column-gap: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+}
+.gallery__col {
+  flex: 1;
+  min-width: 0;
 }
 
 .photo {
   display: block;
   width: 100%;
-  margin: 0 0 18px;
+  margin: 0 0 26px;
   padding: 8px 8px 0;
   border: 0;
   border-radius: 3px;
@@ -774,6 +793,36 @@ button { font: inherit; }
   color: var(--ink-soft);
 }
 .photo:not(:has(.photo__caption)) { padding-bottom: 8px; }
+
+/* Christmas decorations on some photos */
+.photo { position: relative; }
+.decor {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .3));
+}
+.decor svg { display: block; width: 100%; height: auto; }
+.decor--bauble { top: -2px; width: 34px; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite; }
+.decor--hat { top: -26px; left: -22px; width: 76px; transform: rotate(-24deg); }
+.decor--holly { right: -14px; bottom: -12px; width: 78px; transform: rotate(-12deg); }
+.decor--tree { left: -16px; bottom: -10px; width: 52px; }
+.decor--sparkles { top: 14px; right: 14px; width: 54px; filter: drop-shadow(0 0 6px rgba(255, 236, 170, .9)); }
+.decor--cane { right: -10px; bottom: -8px; width: 34px; transform: rotate(14deg); }
+.decor--gift { left: -14px; bottom: -10px; width: 52px; transform: rotate(-8deg); }
+
+.decor .tw { transform-box: fill-box; transform-origin: center; animation: twinkle-star 2.2s ease-in-out infinite; }
+.decor .tw2 { animation-delay: -.7s; }
+.decor .tw3 { animation-delay: -1.4s; }
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes twinkle-star {
+  0%, 100% { transform: scale(.6); opacity: .5; }
+  50% { transform: scale(1); opacity: 1; }
+}
 
 /* Placeholders until the real photos are added */
 .photo--placeholder { cursor: default; }

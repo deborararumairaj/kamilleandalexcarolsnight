@@ -10,7 +10,7 @@
 
   document.body.classList.add("is-locked");
 
-  var cover = document.querySelector(".card__cover");
+  var card = document.querySelector(".card");
 
   /* ---------- Soundtrack ---------- */
 
@@ -39,8 +39,11 @@
   ["play", "pause", "ended"].forEach(function (evt) {
     carol.addEventListener(evt, updateSoundButton);
   });
-  var cardTimer = null;
-  var cardOpened = false;
+
+  /* ---------- Envelope → card → note ---------- */
+
+  var noteTimer = null;
+  var noteShown = false;
 
   function openEnvelope() {
     if (opened) return;
@@ -51,28 +54,26 @@
     playCarol();
     soundBtn.classList.add("is-visible");
 
-    // seal + flap + card sliding out, then the envelope drops away
+    // seal + flap + card sliding out, then the card is pulled out fully
     var leaveAt = reduceMotion ? 0 : 2400;
     var cardAt = reduceMotion ? 0 : 3000;
-    // how long the "Thank you" card stays closed before it opens
-    var holdCard = reduceMotion ? 600 : 2200;
+    // how long the "Thank you for coming" card shows before the note unfolds
+    var holdCard = reduceMotion ? 300 : 2600;
 
     setTimeout(function () { hero.classList.add("is-leaving"); }, leaveAt);
     setTimeout(function () {
       hero.classList.add("is-card");
-      cover.focus({ preventScroll: true });
-      cardTimer = setTimeout(openCard, holdCard);
+      noteTimer = setTimeout(showNote, holdCard);
     }, cardAt);
   }
 
-  function openCard() {
-    if (cardOpened) return;
-    cardOpened = true;
-    clearTimeout(cardTimer);
+  function showNote() {
+    if (noteShown || !hero.classList.contains("is-card")) return;
+    noteShown = true;
+    clearTimeout(noteTimer);
 
-    hero.classList.add("is-card-open");
+    hero.classList.add("is-note");
     document.body.classList.remove("is-locked");
-    cover.setAttribute("tabindex", "-1");
     var note = document.querySelector(".note");
     note.setAttribute("tabindex", "-1");
     note.focus({ preventScroll: true });
@@ -81,10 +82,7 @@
   document.querySelector(".seal").addEventListener("click", openEnvelope);
   document.querySelector(".open-btn").addEventListener("click", openEnvelope);
   document.querySelector(".envelope").addEventListener("click", openEnvelope);
-  cover.addEventListener("click", openCard);
-  cover.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openCard(); }
-  });
+  card.addEventListener("click", showNote);
 
   /* ---------- Gallery ---------- */
 
@@ -105,6 +103,40 @@
     return;
   }
 
+  /* Little bits of Christmas cheer on some of the photos */
+  var DECOR = {
+    bauble: function (color) {
+      return '<svg viewBox="0 0 40 74" aria-hidden="true"><defs><radialGradient id="b' + color.slice(1) + '" cx="35%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="' + color + '"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>' +
+        '<line x1="20" y1="0" x2="20" y2="26" stroke="#c9a24f" stroke-width="1.2"/>' +
+        '<rect x="15.5" y="24" width="9" height="7" rx="1.5" fill="#d4ab57"/>' +
+        '<circle cx="20" cy="48" r="17" fill="' + color + '"/><circle cx="20" cy="48" r="17" fill="url(#b' + color.slice(1) + ')"/>' +
+        '<path d="M4 45 Q20 53 36 45" fill="none" stroke="#f1d58b" stroke-width="2" opacity=".85"/>' +
+        '<path d="M5 52 Q20 60 35 52" fill="none" stroke="#f1d58b" stroke-width="1" opacity=".6"/></svg>';
+    },
+    hat: '<svg viewBox="0 0 84 70" aria-hidden="true"><path d="M10 52 C16 28 34 9 57 10 C66 11 73 19 75 32 C67 25 59 25 55 31 C49 39 47 46 47 52 Z" fill="#c22a38"/><path d="M10 52 C16 28 34 9 57 10 C50 14 36 26 30 52 Z" fill="#fff" opacity=".12"/><rect x="4" y="47" width="50" height="15" rx="7.5" fill="#fbf7ef"/><circle cx="75" cy="34" r="7.5" fill="#fbf7ef"/></svg>',
+    holly: '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M40 34 C30 20 14 18 2 24 C8 26 8 30 4 34 C10 34 12 38 10 42 C20 38 32 40 40 34Z" fill="#1d5a32"/><path d="M40 34 C50 18 66 16 78 22 C72 24 72 28 76 32 C70 32 68 36 70 40 C60 36 48 40 40 34Z" fill="#256b3c"/><path d="M40 34 C22 28 12 29 6 30 M40 34 C58 26 68 27 74 28" stroke="#0f3a1e" stroke-width="1" fill="none"/><circle cx="36" cy="38" r="6" fill="#c22a38"/><circle cx="46" cy="38" r="6" fill="#a51d2b"/><circle cx="41" cy="30" r="6" fill="#d1394a"/><circle cx="39" cy="28" r="1.8" fill="#fff" opacity=".7"/></svg>',
+    tree: '<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="26" y="66" width="8" height="10" fill="#6b4423"/><path d="M30 8 L52 42 L8 42Z M30 22 L56 60 L4 60Z M30 38 L58 70 L2 70Z" fill="#1f6b3a"/><path d="M30 8 L52 42 L30 42Z M30 22 L56 60 L30 60Z M30 38 L58 70 L30 70Z" fill="#000" opacity=".12"/><circle cx="22" cy="36" r="2.6" fill="#c22a38"/><circle cx="38" cy="50" r="2.6" fill="#f1d58b"/><circle cx="18" cy="56" r="2.6" fill="#f1d58b"/><circle cx="42" cy="64" r="2.6" fill="#c22a38"/><circle cx="28" cy="62" r="2.6" fill="#fff"/><path d="M30 0 l2.4 5.2 5.6.6 -4.2 3.8 1.2 5.6 -5-2.9 -5 2.9 1.2-5.6 -4.2-3.8 5.6-.6z" fill="#f1d58b"/></svg>',
+    sparkles: '<svg viewBox="0 0 70 70" aria-hidden="true"><path class="tw tw1" d="M35 4 C37 22 40 26 58 28 C40 30 37 34 35 52 C33 34 30 30 12 28 C30 26 33 22 35 4Z" fill="#f6e3a6"/><path class="tw tw2" d="M58 44 C59 52 60 53 68 54 C60 55 59 56 58 64 C57 56 56 55 48 54 C56 53 57 52 58 44Z" fill="#fff"/><path class="tw tw3" d="M12 46 C13 52 14 53 20 54 C14 55 13 56 12 62 C11 56 10 55 4 54 C10 53 11 52 12 46Z" fill="#f1d58b"/></svg>',
+    cane: '<svg viewBox="0 0 44 80" aria-hidden="true"><path d="M14 76 V26 a13 13 0 0 1 26 0 v4" fill="none" stroke="#fbf7ef" stroke-width="8" stroke-linecap="round"/><path d="M14 76 V26 a13 13 0 0 1 26 0 v4" fill="none" stroke="#c22a38" stroke-width="8" stroke-linecap="round" stroke-dasharray="6 7"/></svg>',
+    gift: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="34" rx="2" fill="#a51d2b"/><rect x="4" y="18" width="56" height="12" rx="2" fill="#c22a38"/><rect x="28" y="18" width="8" height="42" fill="#f1d58b"/><path d="M32 18 C24 4 10 8 16 16 C20 20 28 19 32 18Z M32 18 C40 4 54 8 48 16 C44 20 36 19 32 18Z" fill="#d4ab57"/></svg>'
+  };
+  var DECOR_PLAN = [
+    { type: "bauble", color: "#b81f2e" }, { type: "hat" }, null, { type: "sparkles" }, { type: "holly" }, null,
+    { type: "tree" }, { type: "bauble", color: "#1f6b3a" }, null, { type: "cane" }, { type: "sparkles" }, null,
+    { type: "gift" }, { type: "bauble", color: "#c9a24f" }, null, { type: "holly" }, { type: "hat" }, null
+  ];
+
+  function addDecoration(tile, i) {
+    var plan = DECOR_PLAN[i % DECOR_PLAN.length];
+    if (!plan) return;
+    var el = document.createElement("span");
+    el.className = "decor decor--" + plan.type;
+    if (plan.type === "bauble") el.style.left = (18 + (i * 37) % 60) + "%";
+    el.innerHTML = plan.type === "bauble" ? DECOR.bauble(plan.color) : DECOR[plan.type];
+    tile.appendChild(el);
+  }
+
+  var tiles = [];
   photos.forEach(function (photo, i) {
     var btn = document.createElement("button");
     btn.type = "button";
@@ -129,9 +161,42 @@
       btn.appendChild(cap);
     }
 
+    addDecoration(btn, i);
     btn.addEventListener("click", function () { openLightbox(i); });
-    grid.appendChild(btn);
+    tiles.push({ el: btn, ratio: photo.width && photo.height ? photo.height / photo.width : 1 });
   });
+
+  layoutGallery();
+  var lastCols = 0;
+  window.addEventListener("resize", function () {
+    if (columnCount() !== lastCols) layoutGallery();
+  });
+
+  // Masonry that keeps the chosen order reading left to right:
+  // each photo goes into whichever column is currently shortest.
+  function columnCount() {
+    var w = grid.clientWidth;
+    return w < 560 ? 1 : w < 900 ? 2 : 3;
+  }
+
+  function layoutGallery() {
+    var n = columnCount();
+    lastCols = n;
+    grid.innerHTML = "";
+    var cols = [], heights = [];
+    for (var c = 0; c < n; c++) {
+      var col = document.createElement("div");
+      col.className = "gallery__col";
+      grid.appendChild(col);
+      cols.push(col);
+      heights.push(0);
+    }
+    tiles.forEach(function (t) {
+      var shortest = heights.indexOf(Math.min.apply(null, heights));
+      cols[shortest].appendChild(t.el);
+      heights[shortest] += t.ratio + 0.08;
+    });
+  }
 
   /* ---------- Lightbox ---------- */
 

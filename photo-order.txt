@@ -1,0 +1,41 @@
+# Photos shown in the gallery, in this order (names from the "Photos new" folder).
+# Delete a line to hide a photo, move lines to reorder. Then run ./update-photos.sh
+# The first line is also the photo on the thank-you card.
+IMG_3356
+IMG_3296
+IMG_3283
+IMG_3251
+IMG_3247
+IMG_3236
+IMG_3325
+IMG_3255
+IMG_3245
+IMG_3337
+IMG_3262
+IMG_3351
+IMG_3272
+IMG_3256
+IMG_3328
+IMG_3266
+IMG_3338
+IMG_3322
+IMG_3241
+IMG_3270
+IMG_3293
+IMG_3334
+IMG_3250
+IMG_3298
+IMG_3324
+IMG_3339
+IMG_3238
+IMG_3265
+IMG_3291
+IMG_3323
+IMG_3326
+IMG_3295
+IMG_3252
+IMG_3258
+IMG_3260
+IMG_3268
+IMG_3285
+IMG_3355
