@@ -10,6 +10,13 @@
 
   document.body.classList.add("is-locked");
 
+  // Every visit, including a refresh, starts at the sealed envelope
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) location.reload();
+  });
+
 
   /* ---------- Soundtrack ---------- */
 
@@ -32,6 +39,8 @@
   }
 
   soundBtn.addEventListener("click", function () {
+    // Before opening, the button is a reminder to turn the sound on; tapping it opens the invitation
+    if (!opened) return openEnvelope();
     if (carol.paused || carol.ended) playCarol();
     else carol.pause();
   });
