@@ -10,7 +10,6 @@
 
   document.body.classList.add("is-locked");
 
-  var card = document.querySelector(".card");
 
   /* ---------- Soundtrack ---------- */
 
@@ -42,9 +41,6 @@
 
   /* ---------- Envelope → card → note ---------- */
 
-  var noteTimer = null;
-  var noteShown = false;
-
   function openEnvelope() {
     if (opened) return;
     opened = true;
@@ -54,35 +50,26 @@
     playCarol();
     soundBtn.classList.add("is-visible");
 
-    // seal + flap + card sliding out, then the card is pulled out fully
-    var leaveAt = reduceMotion ? 0 : 2400;
-    var cardAt = reduceMotion ? 0 : 3000;
-    // how long the "Thank you for coming" card shows before the note unfolds
-    var holdCard = reduceMotion ? 300 : 2600;
+    // seal + flap + card sliding out, then the letter is pulled out and grows,
+    // with the note continuing below the card on the same sheet
+    var leaveAt = reduceMotion ? 0 : 2200;
+    var letterAt = reduceMotion ? 0 : 2800;
 
     setTimeout(function () { hero.classList.add("is-leaving"); }, leaveAt);
-    setTimeout(function () {
-      hero.classList.add("is-card");
-      noteTimer = setTimeout(showNote, holdCard);
-    }, cardAt);
+    setTimeout(showLetter, letterAt);
   }
 
-  function showNote() {
-    if (noteShown || !hero.classList.contains("is-card")) return;
-    noteShown = true;
-    clearTimeout(noteTimer);
-
-    hero.classList.add("is-note");
+  function showLetter() {
+    hero.classList.add("is-card");
     document.body.classList.remove("is-locked");
-    var note = document.querySelector(".note");
-    note.setAttribute("tabindex", "-1");
-    note.focus({ preventScroll: true });
+    var letter = document.querySelector(".letter");
+    letter.setAttribute("tabindex", "-1");
+    letter.focus({ preventScroll: true });
   }
 
   document.querySelector(".seal").addEventListener("click", openEnvelope);
   document.querySelector(".open-btn").addEventListener("click", openEnvelope);
   document.querySelector(".envelope").addEventListener("click", openEnvelope);
-  card.addEventListener("click", showNote);
 
   /* ---------- Gallery ---------- */
 
