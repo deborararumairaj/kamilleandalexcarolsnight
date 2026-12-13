@@ -8,3 +8,4 @@ photos/*
 
 # Original photo folders (only the web copies in photos/web and photos/thumbs are published)
 Photos new*/
+!photos/sources.json

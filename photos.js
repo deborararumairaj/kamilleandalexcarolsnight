@@ -29,7 +29,7 @@ window.PHOTOS = [
   {"src": "photos/thumbs/IMG_3339.jpg", "full": "photos/web/IMG_3339.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3238.jpg", "full": "photos/web/IMG_3238.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3265.jpg", "full": "photos/web/IMG_3265.jpg", "width": 675, "height": 900},
-  {"src": "photos/thumbs/IMG_3291.jpg", "full": "photos/web/IMG_3291.jpg", "width": 675, "height": 900},
+  {"src": "photos/thumbs/IMG_3291.jpg", "full": "photos/web/IMG_3291.jpg", "width": 557, "height": 900},
   {"src": "photos/thumbs/IMG_3323.jpg", "full": "photos/web/IMG_3323.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3326.jpg", "full": "photos/web/IMG_3326.jpg", "width": 675, "height": 900},
   {"src": "photos/thumbs/IMG_3295.jpg", "full": "photos/web/IMG_3295.jpg", "width": 675, "height": 900},

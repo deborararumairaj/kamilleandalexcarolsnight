@@ -64,18 +64,26 @@ def main():
             if old.name not in wanted:
                 old.unlink()
 
+    # Remember which original each web copy was made from, so a replaced
+    # or edited original (even with the same name) is always re-processed
+    manifest_path = OUT / "sources.json"
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+
     entries = []
     with tempfile.TemporaryDirectory() as tmp:
         for src in originals:
             name = src.stem + ".jpg"
             outputs = {folder: OUT / folder / name for folder in SIZES}
 
-            if any(not out.exists() or out.stat().st_mtime < src.stat().st_mtime for out in outputs.values()):
+            stat = src.stat()
+            fingerprint = f"{src.name}:{stat.st_size}:{int(stat.st_mtime)}"
+            if manifest.get(name) != fingerprint or not all(out.exists() for out in outputs.values()):
                 img = open_upright(src, tmp)
                 for folder, (max_side, quality) in SIZES.items():
                     copy = img.copy()
                     copy.thumbnail((max_side, max_side), Image.LANCZOS)
                     copy.save(outputs[folder], "JPEG", quality=quality, optimize=True, progressive=True)
+                manifest[name] = fingerprint
                 print(f"  made web copies of {src.name}")
 
             with Image.open(outputs["thumbs"]) as thumb:
@@ -86,6 +94,9 @@ def main():
                 "width": width,
                 "height": height,
             })
+
+    manifest = {k: v for k, v in manifest.items() if k in wanted}
+    manifest_path.write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
 
     # Keep any captions already written by hand in photos.js
     captions = read_captions()
